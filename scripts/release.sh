@@ -20,25 +20,20 @@ ensure_vendor_up_to_date() {
     local repo_root
     repo_root="$(git rev-parse --show-toplevel)"
 
-    local current_hash stored_hash
-    current_hash="$(shasum -a 256 "$repo_root/shared/requirements.txt" 2>/dev/null || true)"
-    stored_hash="$(cat "$repo_root/vendor/.requirements.sha256" 2>/dev/null || true)"
-
     if [[ -d "$repo_root/vendor" ]] && \
        [[ -n "$(ls "$repo_root/vendor"/*.whl 2>/dev/null)" ]] && \
-       [[ -n "$current_hash" ]] && \
-       [[ "$current_hash" == "$stored_hash" ]] && \
-       [[ -z "$(git ls-files --others --exclude-standard -- vendor/ shared/requirements.txt 2>/dev/null)" ]]; then
+       [[ -z "$(git ls-files --others --exclude-standard -- vendor/ 2>/dev/null)" ]] && \
+       [[ -z "$(git ls-files --deleted -- vendor/ 2>/dev/null)" ]]; then
         return
     fi
 
-    echo "shared/requirements.txt or vendor/ changed — refreshing vendor/..."
+    echo "vendor/ changed — refreshing vendor/..."
     bash "$repo_root/scripts/update-vendor.sh"
     echo ""
-    git add shared/requirements.txt vendor/
-    if ! git diff --cached --quiet -- shared/requirements.txt vendor/; then
-        git commit --only -m "chore: update vendor wheels" -- shared/requirements.txt vendor/
-        echo "Committed shared/requirements.txt and vendor/."
+    git add vendor/
+    if ! git diff --cached --quiet -- vendor/; then
+        git commit --only -m "chore: update vendor wheels" -- vendor/
+        echo "Committed vendor/."
         echo ""
     fi
 }
