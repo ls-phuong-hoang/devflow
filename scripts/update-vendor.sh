@@ -4,7 +4,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-TAG="${1:-v0.1.0}"
+TAG="${1:-v0.1.1}"
 VENDOR="$REPO_ROOT/vendor"
 
 echo "Building devflow_sdk wheel for tag $TAG..."
