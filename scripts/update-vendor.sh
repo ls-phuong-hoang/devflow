@@ -8,6 +8,7 @@ TAG="${1:-v0.1.0}"
 VENDOR="$REPO_ROOT/vendor"
 
 echo "Building devflow_sdk wheel for tag $TAG..."
+pip3 install --quiet setuptools wheel
 rm -f "$VENDOR"/devflow_sdk-*.whl
 pip3 wheel "git+https://github.com/captainwonderwall/devflow-sdk.git@$TAG" \
   --no-deps -w "$VENDOR" --quiet
