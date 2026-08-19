@@ -67,8 +67,16 @@ def resolve_jira(data, github_issue_arg):
 
 
 def _to_questionary_questions(questions):
-    """Convert prompt_inputs format [{id, text}] to questionary prompt format."""
-    return [{"type": "text", "name": q["id"], "message": q["text"]} for q in questions]
+    """Convert prompt metadata to questionary's prompt format."""
+    return [
+        {
+            "type": q.get("type", "text"),
+            "name": q["id"],
+            "message": q["text"],
+            **({"choices": q["choices"]} if "choices" in q else {}),
+        }
+        for q in questions
+    ]
 
 
 def main():

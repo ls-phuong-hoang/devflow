@@ -60,6 +60,28 @@ class TestResolveJira(unittest.TestCase):
         self.assertEqual(result, "CONS-123")
 
 
+class TestQuestionaryQuestions(unittest.TestCase):
+    def test_select_questions_have_choices(self):
+        questions = draft_pr._to_questionary_questions([
+            {
+                "id": "issue_type",
+                "type": "select",
+                "text": "What type?",
+                "choices": ["Issue", "Feature"],
+            },
+            {
+                "id": "customer_visible",
+                "type": "select",
+                "text": "Customer visible?",
+                "choices": ["Yes", "No"],
+            },
+        ])
+
+        self.assertEqual([q["type"] for q in questions], ["select", "select"])
+        self.assertEqual(questions[0]["choices"], ["Issue", "Feature"])
+        self.assertEqual(questions[1]["choices"], ["Yes", "No"])
+
+
 class TestMainNoPlugins(unittest.TestCase):
     def test_exits_when_no_plugins_found(self):
         with patch.object(draft_pr, "collect", return_value=_make_data()), \

@@ -15,12 +15,16 @@ def build_questions(data):
     if not data.get("issue_type"):
         questions.append({
             "id": "issue_type",
+            "type": "select",
             "text": "What type of change is this? Pick one: Issue / Feature / Enhancement / Other",
+            "choices": ["Issue", "Feature", "Enhancement", "Other"],
         })
 
     questions.append({
         "id": "customer_visible",
+        "type": "select",
         "text": "Is this a customer visible change? (Yes/No)",
+        "choices": ["Yes", "No"],
     })
 
     return questions
