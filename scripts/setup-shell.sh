@@ -3,7 +3,7 @@
 # for tools that need to switch your working directory.
 set -e
 
-LIBEXEC="$(brew --prefix)/libexec/devflow"
+LIBEXEC="$(brew --prefix)/opt/devflow/libexec"
 
 [ -d "$LIBEXEC" ] || { echo "ERROR: devflow not installed. Run: brew install devflow"; exit 1; }
 
